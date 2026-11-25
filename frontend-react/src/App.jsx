@@ -41,8 +41,8 @@ function App() {
 
   useEffect(() => {
     api
-      .listStockProducts(user)
-      .then((data) => setStockProducts(Object.values(data))) //convert object to array to use my code
+      .listStockProducts("user_id")
+      .then((data) => setStockProducts(Object.values(data)))
       .catch((error) => setError(error.message));
   }, []);
 
