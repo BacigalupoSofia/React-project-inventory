@@ -20,8 +20,13 @@ function App() {
   // and in myorders to display that saved cart
 
   const [addedToCart, setAddedToCart] = useState(() => {
-    const savedCart = localStorage.getItem("addedToCart");
-    return savedCart ? JSON.parse(savedCart) : [];
+    try {
+      const savedCart = localStorage.getItem("addedToCart");
+      return savedCart ? JSON.parse(savedCart) : [];
+    } catch (error) {
+      ("Error loading saved cart:", error);
+      return [];
+    }
   });
 
   useEffect(() => {
@@ -36,7 +41,7 @@ function App() {
 
   useEffect(() => {
     api
-      .listStockProducts("user-1")
+      .listStockProducts(user)
       .then((data) => setStockProducts(Object.values(data))) //convert object to array to use my code
       .catch((error) => setError(error.message));
   }, []);
