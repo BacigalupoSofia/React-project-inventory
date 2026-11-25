@@ -83,7 +83,12 @@ function App() {
             )
           }
         />
-        <Route path="/stock/:id" element={<SeeDetails />} />
+        <Route
+          path="/stock/:id"
+          element={
+            <SeeDetails products={products} stockProducts={stockProducts} />
+          }
+        />
 
         <Route path="/providers" element={<Providers />} />
         <Route

@@ -1,11 +1,11 @@
 import { useParams } from "react-router-dom";
 //import { stockData, productsData } from "../data/stock";
 
-export default function SeeDetails(products, stockProducts) {
+export default function SeeDetails({ products, stockProducts }) {
   const { id } = useParams();
 
-  const seeProduct = products.filter((p) => p.id === Number(id));
-  const productStock = stockProducts.filter((p) => p.productId === Number(id));
+  const seeProduct = products.find((p) => p.id === Number(id));
+  const productStock = stockProducts.find((p) => String(p.id) === id);
 
   if (!seeProduct) {
     return <h2> PRODUCT NOT FOUND </h2>;
@@ -13,7 +13,7 @@ export default function SeeDetails(products, stockProducts) {
 
   return (
     <>
-      <h2> Product details {id} </h2>
+      <h2> Product details </h2>
       <p> {seeProduct.productName} </p>;<h3>Stock details</h3>
       <p>
         {stockProducts.length > 0 ? (

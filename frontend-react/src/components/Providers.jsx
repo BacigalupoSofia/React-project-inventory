@@ -30,8 +30,7 @@ function ProviderCard({ provider }) {
 
           <div className="card-description">
             <p className="card-text">
-              {provider.description ||
-                "here provider description here provider description here provider description here provider description here provider description here provider description here provider description here provider description here provider description here provider description here provider description"}
+              {provider.description || "Provider description not available."}
             </p>
             <a
               className="btn btn-primary btn-web"

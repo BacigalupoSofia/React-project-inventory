@@ -11,7 +11,7 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="header-buttons d-flex flex-row position-absolute top-100 end-0 translate-middle-y gap-2 me-5">
+      <nav className="header-buttons d-flex flex-row position-absolute top-100 end-0 translate-middle-y gap-2 me-5">
         <Link to="/" className=" btn-header">
           Home
         </Link>
@@ -25,9 +25,9 @@ export default function Header() {
           My Orders
         </Link>
         <Link to="/session" className=" btn-header">
-          ...
+          Login
         </Link>
-      </div>
+      </nav>
     </header>
   );
 }
