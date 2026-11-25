@@ -1,5 +1,3 @@
-import { useState, useEffect } from "react";
-//import { Product, productsData, Stock, stockData } from "../data/stock";
 import { Link } from "react-router-dom";
 
 function ProductCard({
@@ -32,9 +30,11 @@ function ProductCard({
             <button className="btn minus"> ➖ </button>
           </dd>
           <dd className="buttons-container">
-            <button className=" btn-primary">
-              <Link to={`/stock/${id}`}> See Product Details </Link>
-            </button>
+            <Link className="btn-primary" to={`/stock/${id}`}>
+              {" "}
+              See Product Details{" "}
+            </Link>
+
             <button
               className="btn cart-btn btn-primary"
               onClick={() => onAddToCart(id)}
@@ -72,12 +72,12 @@ export default function ProductGrid({
       <div className="product-grid p-5 m-3">
         {filteredProducts.map((item) => {
           const productStock = stockProducts.find(
-            (stock) => stock.id === item.id,
+            (stock) => String(stock.id) === String(item.id),
           );
 
           const totalQuantity =
             productStock?.batches?.reduce(
-              (total, batch) => total + batch.quantity,
+              (total, batch) => total + batch.quantity_remaining,
               0,
             ) ?? 0;
 
