@@ -6,14 +6,11 @@ export default function DashboardLayout({ sidebar, children }) {
       <section className="grid-layout">
         <div className="flex">
           <div className="search-bar">Search bar</div>
-          <button className="add-new-stock" onClick={onAddProduct}>
-            + New Product
-          </button>
+          <button className="add-new-stock">+ New Product</button>
         </div>
+
         {children}
       </section>
     </div>
   );
 }
-
-//layout to share sidebar and main content

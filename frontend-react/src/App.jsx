@@ -15,16 +15,18 @@ function App() {
   const [products, setProducts] = useState([]);
   const [stockProducts, setStockProducts] = useState([]);
   const [error, setError] = useState(null);
+
+  const [loading, setLoading] = useState(true);
+
   //state and useeffect to pass props of currentcard and set to update my cart
   // i use this in product grid to add to cart
   // and in myorders to display that saved cart
-
   const [addedToCart, setAddedToCart] = useState(() => {
     try {
       const savedCart = localStorage.getItem("addedToCart");
       return savedCart ? JSON.parse(savedCart) : [];
     } catch (error) {
-      ("Error loading saved cart:", error);
+      console.log("Error loading saved cart:", error);
       return [];
     }
   });
@@ -32,18 +34,31 @@ function App() {
   useEffect(() => {
     localStorage.setItem("addedToCart", JSON.stringify(addedToCart));
   }, [addedToCart]);
+
   useEffect(() => {
     api
       .listProducts()
-      .then(setProducts)
-      .catch((error) => setError(error.message));
+      .then((data) => {
+        setProducts(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        setError(error.message);
+        setLoading(false);
+      });
   }, []);
 
   useEffect(() => {
     api
       .listStockProducts("user_id")
-      .then((data) => setStockProducts(Object.values(data)))
-      .catch((error) => setError(error.message));
+      .then((data) => {
+        setStockProducts(Object.values(data));
+        setLoading(false);
+      })
+      .catch((error) => {
+        setError(error.message);
+        setLoading(false);
+      });
   }, []);
 
   return (
@@ -55,13 +70,17 @@ function App() {
         <Route
           path="/stock"
           element={
-            <ProductView
-              products={products}
-              stockProducts={stockProducts}
-              error={error}
-              addedToCart={addedToCart}
-              setAddedToCart={setAddedToCart}
-            />
+            loading ? (
+              <p>Loading products...</p>
+            ) : (
+              <ProductView
+                products={products}
+                stockProducts={stockProducts}
+                error={error}
+                addedToCart={addedToCart}
+                setAddedToCart={setAddedToCart}
+              />
+            )
           }
         />
         <Route path="/stock/:id" element={<SeeDetails />} />
