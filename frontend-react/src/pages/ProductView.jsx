@@ -51,6 +51,7 @@ export default function ProductView({
         />
       }
     >
+      {error && <p>{error}</p>}
       <ProductGrid
         selectedCategory={selectedCategory}
         addedToCart={addedToCart}
