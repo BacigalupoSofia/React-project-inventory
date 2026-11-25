@@ -1,5 +1,3 @@
-//import { stockData, productsData } from "../data/stock";
-
 import { useState } from "react";
 import { providersData } from "../data/stock";
 import DashboardLayout from "../layouts/DashboardLayout.jsx";
@@ -60,14 +58,16 @@ export default function MyOrders({ addedToCart, products, stockProducts }) {
       <div className="my-orders-content p-5 m-3">
         <h2>My Orders</h2>
         {filteredProducts.length > 0 ? (
-          filteredProducts.map((p) => (
-            <li key={p.id}>
-              <div>
-                <h3>{p.productName}</h3>
-                <p>{p.description}</p>
-              </div>
-            </li>
-          ))
+          <ul>
+            {filteredProducts.map((p) => (
+              <li key={p.id}>
+                <div>
+                  <h3>{p.productName}</h3>
+                  <p>{p.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         ) : (
           <p>No products added</p>
         )}
