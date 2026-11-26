@@ -374,24 +374,30 @@ def get_user_stock():
 #  ADD PRODUCT TO STOCK IN THE INVENTORY FOR A SPECIFIC USER
 # ---------------------------------------------
 
-@app.post('/api/profiles/<user_id>/stock')
-def add_to_stock(user_id):
+@app.post('/api/profiles/stock')
+def add_to_stock():
 
-    user = profiles.get(user_id) #.get to look a key
+    if "user_id" not in session:
+        return jsonify({"error": "Login required"}), 401
+
+    user = db.session.get(Users, session["user_id"])
     if user is None:
         return jsonify({"error": "User not found"}), 404
+    
 
     data = request.get_json(silent=True) #silent if nonvalid JSON, return None instead of raising an error
-
     if not isinstance(data, dict):
         return jsonify({"error": "Invalid JSON body"}), 400
 
     product_id = data.get("productId")
+    if (
+        not isinstance(product_id, int)
+        or isinstance(product_id, bool)
+        or product_id < 1
+    ):
+        return jsonify({"error": "Product ID is invalid"}), 400
+
     minimum_quantity = data.get("minimumQuantity")
-
-    if not product_id:
-        return jsonify({"error": "Product ID is required"}), 400
-
     if (
         not isinstance(minimum_quantity, int)
         or isinstance(minimum_quantity, bool)
@@ -399,27 +405,39 @@ def add_to_stock(user_id):
     ):
         return jsonify({"error": "Minimum quantity value is invalid"}), 400
 
-    product = next(
-        (p for p in products if p["id"] == str(product_id)),
-        None
-    )  # next return first item that matches. 
+    product = db.session.get(Products, product_id)
     if product is None:
         return jsonify({"error": "Product not found"}), 404
-    
-    user_stock = stock.setdefault(user_id, {}) # dictionary inside stock dict for specific user.
 
+    existing_stock = Stock.query.filter_by(
+        user_id=user.user_id,
+        product_id=product.product_id
+    ).first()
 
-    if product["id"] in user_stock:
-        return jsonify({"error": "Product already exists in stock list"}), 409
-    
-    stock_item = {
-        **deepcopy(product),  #** to unpack the dictionary and create a new one with the same keys and values
-        "minimumQuantity": minimum_quantity
-    }
+    if existing_stock is not None:
+        return jsonify({
+            "error": "Product already exists in stock list"
+        }), 409
 
-    user_stock[product["id"]] = stock_item
+    stock_item = Stock(
+        user_id=user.user_id,
+        product_id=product.product_id,
+        minimum_quantity=minimum_quantity
+    )
 
-    return jsonify(stock_item), 201
+    db.session.add(stock_item)
+    db.session.commit()
+
+    return jsonify(
+        {
+        "stockId": stock_item.stock_id,
+        "id": product.product_id,
+        "productName": product.product_name,
+        "description": product.description,
+        "image": product.image,
+        "minimumQuantity": stock_item.minimum_quantity,
+        "batches": []
+    }), 201
 
 # ----------------------------------------------
 # ADD BATCHES TO THE PRODUCT IN THE CLINIC STOCK
