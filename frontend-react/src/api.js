@@ -33,7 +33,7 @@ export const api = {
   checkHealth: () => request("/api/health"),
   listProducts: () => request("/api/products"),
   getProduct: (id) => request(`/api/products/${id}`),
-  listStockProducts: (userId) => request(`/api/profiles/${userId}/stock`),
+  listStockProducts: () => request(`/api/profiles/stock`),
 };
 
 /*
