@@ -267,7 +267,7 @@ def get_product(product_id):
 
 # 4 DELETE 
 
-@app.delete('/api/products/<product_id>')
+@app.delete('/api/products/<int:product_id>')
 def delete_product (product_id):
 
     error = admin_required()
@@ -294,9 +294,11 @@ def edit_product (product_id):
     if product is None:
         return jsonify({"error": "Product not found"}), 404
 
-    data = request.get_json()
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid JSON body"}), 400
     if "productName" in data:
-        product.product_name = data["productName"]
+        product.product_name = data["productName"].strip()
     if "description" in data:
         product.description = data["description"]
     if "image" in data:
