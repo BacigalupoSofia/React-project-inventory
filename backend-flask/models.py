@@ -13,6 +13,7 @@ class Users(db.Model):
     user_id = db.Column(db.Integer,primary_key=True)
     user_name = db.Column(db.String(50),nullable=False)
     user_email = db.Column(db.String(100), unique=True, nullable=False)
+    is_admin = db.Column(db.Boolean, default=False, nullable=False)
 
     password_hash = db.Column(db.String(255), nullable=False)
 
