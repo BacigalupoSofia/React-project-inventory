@@ -7,7 +7,7 @@ from flask_migrate import Migrate
 
 from extensions import db
 
-from models import Products, Users
+from models import Products, Users,  Stock
 
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -184,6 +184,7 @@ def logout():
 # ----------------------------------------------
 # CRUD FOR FULL PRODUCT LIST 
 # ---------------------------------------------
+# PRODUCTS is a db for the app, just can be controled by Admin
 
 ## HELPER FUNCTION TO CHECK ADMIN 
 def admin_required():
@@ -283,6 +284,8 @@ def delete_product (product_id):
 
     return jsonify({"message": "Product deleted successfully"}), 200
 
+# 4 EDIT
+
 @app.patch('/api/products/<int:product_id>')
 def edit_product (product_id):
 
@@ -331,11 +334,41 @@ def get_profile(user_id):
 # GET STOCK PRODUCT FOR A SPECIFIC USER
 # ---------------------------------------------
 
-@app.get('/api/profiles/<user_id>/stock')
+@app.get('/api/profiles/stock')
 
-def get_user_stock(user_id):
-    user_stock = stock.get(user_id, {})
-    return jsonify(user_stock)
+def get_user_stock():
+
+    if "user_id" not in session:
+        return jsonify({"error": "Login required"}), 401
+
+    user = db.session.get(Users, session["user_id"])
+
+    if user is None:
+        return jsonify({"error": "User not found"}), 404
+
+    user_stock = Stock.query.filter_by(user_id=user.user_id).all()
+
+    stock_list = []
+
+    for item in user_stock:
+        stock_list.append({
+            "id": item.product.product_id,
+            "stockId": item.stock_id,
+            "productName": item.product.product_name,
+            "description": item.product.description,
+            "image": item.product.image,
+            "minimumQuantity": item.minimum_quantity,
+            "batches": [
+                {
+                    "batchNumber": batch.batch_number,
+                    "expirationDate": batch.expiry_date.isoformat(),
+                    "quantity": batch.quantity_remaining
+                }
+                for batch in item.batches
+            ]
+        })
+
+    return jsonify(stock_list), 200
 
 # ----------------------------------------------
 #  ADD PRODUCT TO STOCK IN THE INVENTORY FOR A SPECIFIC USER
