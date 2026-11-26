@@ -185,6 +185,19 @@ def logout():
 # CRUD FOR FULL PRODUCT LIST 
 # ---------------------------------------------
 
+## HELPER FUNCTION TO CHECK ADMIN 
+def admin_required():
+
+    if "user_id" not in session:
+        return jsonify({"error": "Login required"}), 401
+
+    user = db.session.get(Users, session["user_id"])
+
+    if user is None or not user.is_admin:
+        return jsonify({"error": "Administrator access required"}), 403
+
+    return None
+
 # 1- LIST ALL THE EXISTING DENTAL PRODUCTS (Not in my stock, just all dental products)
 @app.get('/api/products')
 def list_all():
@@ -206,31 +219,27 @@ def list_all():
     return jsonify(products_list)
 
 
-# 2 ADD - receive new product from react request.get
+# 2 ADD - receive new product from React
 
-@app.post ('/api/products')
+@app.post('/api/products')
 def add_new():
 
-#Verify user, just admin can make changes in product database
+    error = admin_required()
+    if error:
+        return error
 
-     if "user_id" not in session:
-        return jsonify({"error": "Login required"}), 401
+    data = request.get_json(silent=True)
 
-    user = db.session.get(Users, session["user_id"])
-
-    if user is None or not user.is_admin:
-        return jsonify({"error": "Administrator access required"}), 403
-
-    data = request.get_json()
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid JSON body"}), 400
 
     if not data.get("productName"):
         return jsonify({"error": "Product name is required"}), 400
 
-    new_product = Products (
+    new_product = Products(
         product_name=data.get("productName"),
         description=data.get("description"),
-        image=data.get("image"),
-        
+        image=data.get("image")
     )
 
     db.session.add(new_product)
@@ -261,6 +270,10 @@ def get_product(product_id):
 @app.delete('/api/products/<product_id>')
 def delete_product (product_id):
 
+    error = admin_required()
+    if error:
+        return error
+
     product = db.session.get(Products, product_id)
     if product is None:
         return jsonify({"error": "Product not found"}), 404
@@ -272,6 +285,10 @@ def delete_product (product_id):
 
 @app.patch('/api/products/<int:product_id>')
 def edit_product (product_id):
+
+    error = admin_required()
+    if error:
+        return error
 
     product = db.session.get(Products, product_id)
     if product is None:
