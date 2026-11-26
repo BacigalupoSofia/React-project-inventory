@@ -211,6 +211,16 @@ def list_all():
 @app.post ('/api/products')
 def add_new():
 
+#Verify user, just admin can make changes in product database
+
+     if "user_id" not in session:
+        return jsonify({"error": "Login required"}), 401
+
+    user = db.session.get(Users, session["user_id"])
+
+    if user is None or not user.is_admin:
+        return jsonify({"error": "Administrator access required"}), 403
+
     data = request.get_json()
 
     if not data.get("productName"):
