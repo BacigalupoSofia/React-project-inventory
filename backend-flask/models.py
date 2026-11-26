@@ -117,6 +117,7 @@ class StockBatches(db.Model):
 
     batch_id= db.Column(db.Integer, primary_key=True)
     expiry_date = db.Column(db.Date, nullable=False)
+    batch_number = db.Column(db.String(100), nullable=True)
     quantity_remaining = db.Column(db.Integer,nullable=False,default=0)
 
     stock_id = db.Column( db.Integer, db.ForeignKey("stock.stock_id"),nullable=False)

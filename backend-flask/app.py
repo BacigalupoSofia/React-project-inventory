@@ -220,7 +220,7 @@ def add_new():
         product_name=data.get("productName"),
         description=data.get("description"),
         image=data.get("image"),
-        user_id = session["user_id"]
+        
     )
 
     db.session.add(new_product)
