@@ -298,6 +298,8 @@ def edit_product (product_id):
     if not isinstance(data, dict):
         return jsonify({"error": "Invalid JSON body"}), 400
     if "productName" in data:
+        if not isinstance(data["productName"], str) or not data["productName"].strip():
+            return jsonify({"error": "Product name cannot be empty"}), 400
         product.product_name = data["productName"].strip()
     if "description" in data:
         product.description = data["description"]
