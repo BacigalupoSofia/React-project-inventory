@@ -22,9 +22,9 @@ async function request(url, options = {}) {
   const data = await response.json().catch(() => {}); //catch is just for this convertion to json
 
   if (!response.ok) {
-    throw new Error(data.error || "Request Failed");
-    //if the response is not ok, we throw an error with the data.error or a default message
+    throw new Error(data.error || data.message || "Request Failed");
   }
+  //if the response is not ok, we throw an error with the data.error or a default message
 
   return data;
 }

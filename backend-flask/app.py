@@ -2,7 +2,6 @@ from copy import deepcopy
 from datetime import datetime, timezone
 
 from flask import Flask, jsonify, request, session
-from flask import Flask
 from flask_cors import CORS
 from flask_migrate import Migrate
 
@@ -422,20 +421,6 @@ def not_found(error):
 def method_not_allowed(error):
     return jsonify({"error": "Method not allowed"}), 405
 
-# ----------------------------------------------
-# START FLASK APP
-# ---------------------------------------------
-
-if __name__ == '__main__':
-
-    with app.app_context():
-        db.create_all()
-    app.run(
-        host='127.0.0.1',
-        port=5001,
-        debug=True)
-    
-    
 
 
 # ----------------------------------------------
@@ -466,4 +451,18 @@ def add_to_cart():
 
     return jsonify(cart_item), 201
 
+# ----------------------------------------------
+# START FLASK APP
+# ---------------------------------------------
+
+if __name__ == '__main__':
+
+    with app.app_context():
+        db.create_all()
+    app.run(
+        host='127.0.0.1',
+        port=5001,
+        debug=True)
+    
+    
     
