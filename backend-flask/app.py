@@ -1,5 +1,5 @@
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import date, timezone
 
 from flask import Flask, jsonify, request, session
 from flask_cors import CORS
@@ -7,7 +7,7 @@ from flask_migrate import Migrate
 
 from extensions import db
 
-from models import Products, Users,  Stock
+from models import Products, Users,  Stock, StockBatches
 
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -443,12 +443,16 @@ def add_to_stock():
 # ADD BATCHES TO THE PRODUCT IN THE CLINIC STOCK
 # ---------------------------------------------
 
-@app.post('/api/profiles/<user_id>/stock/<product_id>/batch')
-def add_batch(user_id, product_id):
+@app.post('/api/profiles/stock/<int:product_id>/batch')
+def add_batch(product_id):
 
-    user = profiles.get(user_id)
+    if "user_id" not in session:
+        return jsonify ({"error":"Login required"}), 401
+
+    user = db.session.get(Users,"user_id").first()
     if user is None:
-        return jsonify({"error": "User not found"}), 404
+        return jsonify ({"error":"User not Found"}), 404
+
 
     user_stock = stock.get(user_id, {})
     
