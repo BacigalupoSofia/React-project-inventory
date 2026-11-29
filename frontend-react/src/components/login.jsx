@@ -1,4 +1,9 @@
+import { useState } from "react";
+
 export default function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
   return (
     <div className="login-section">
       <form>
@@ -9,6 +14,8 @@ export default function Login() {
             className="form-control"
             id="exampleInputEmail"
             aria-describedby="emailHelp"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
           />
           <small id="emailHelp" className="form-text text-muted">
             We'll never share your email with anyone else.
@@ -21,6 +28,8 @@ export default function Login() {
             type="password"
             className="form-control"
             id="exampleInputPassword"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
           />
         </div>
 
