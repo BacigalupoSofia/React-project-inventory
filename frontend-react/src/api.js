@@ -34,6 +34,7 @@ export const api = {
   listProducts: () => request("/api/products"),
   getProduct: (id) => request(`/api/products/${id}`),
   listStockProducts: () => request(`/api/profiles/stock`),
+  addNewBatch: (id) => request(`/api/profiles/stock/${id}/batch`),
 };
 
 /*
