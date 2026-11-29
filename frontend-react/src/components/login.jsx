@@ -13,7 +13,7 @@ export default function Login() {
 
   return (
     <div className="login-section">
-      <form>
+      <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="exampleInputEmail">Email address</label>
           <input
