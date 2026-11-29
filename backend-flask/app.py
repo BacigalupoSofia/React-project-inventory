@@ -449,49 +449,51 @@ def add_batch(product_id):
     if "user_id" not in session:
         return jsonify ({"error":"Login required"}), 401
 
-    user = db.session.get(Users,"user_id").first()
+    user = db.session.get(Users,session["user_id"])
     if user is None:
         return jsonify ({"error":"User not Found"}), 404
-
-
-    user_stock = stock.get(user_id, {})
-    
-    product_stock = user_stock.get(product_id)
-
-    if product_stock is None:
-        return jsonify({"error": "Product not found in stock"}), 404
 
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         return jsonify({"error": "Invalid JSON body"}), 400
-
+    
     batch_number = data.get("batchNumber")
-    expiration_date = data.get("expirationDate")
-    quantity = data.get("quantity")
-
-    if not batch_number:
+    if not isinstance(batch_number, str) or not batch_number.strip():
         return jsonify({"error": "Batch number is required"}), 400
-
-    if not expiration_date:
+    expiration_date= data.get("expirationDate")
+    if not isinstance(expiration_date,str):
         return jsonify({"error": "Expiration date is required"}), 400
 
-
-    if (
-        not isinstance(quantity, int)
-        or isinstance(quantity, bool)
-        or quantity < 1
-    ):
+    try:
+        expiry = date.fromisoformat(expiration_date)
+    except ValueError:
+        return jsonify({"error": "Invalid expiration date. Use YYYY-MM-DD"}), 400
+    
+    quantity = data.get("quantity")
+    if (not isinstance(quantity, int) or isinstance(quantity, bool) or quantity < 1 ):
         return jsonify({"error": "Quantity value is invalid"}), 400
 
-    batch_item = {
-        "batchNumber": batch_number,
-        "expirationDate": expiration_date,
-        "quantity": quantity
-    }
+    product_stock = Stock.query.filter_by(user_id=user.user_id, product_id=product_id).first()
+    if product_stock is None:
+        return jsonify ({"error": "Not stock found fro this product"}), 404
 
-    product_stock.setdefault("batches", []).append(batch_item)
+    batch_item = StockBatches(
+        batch_number=batch_number.strip(),
+        expiry_date=expiry,
+        quantity_remaining=quantity,
+        stock_id=product_stock.stock_id
+    )
 
-    return jsonify(batch_item), 201
+    db.session.add(batch_item)
+    db.session.commit()
+
+    return jsonify({
+        "batchId": batch_item.batch_id,
+        "stockId": product_stock.stock_id,
+        "batchNumber": batch_item.batch_number,
+        "expirationDate": batch_item.expiry_date.isoformat(),
+        "quantity": batch_item.quantity_remaining
+    }), 201
 
 ## For my DB tables: products, clinicStock and stockBatches
 
