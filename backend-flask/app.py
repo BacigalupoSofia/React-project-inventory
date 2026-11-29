@@ -144,6 +144,7 @@ def register():
 # ---------------------------------------------
 
 #receive email and password - find the user - check password matches - create a flask session
+# session is accesiible in my other routes user = db.session.get(Users, session["user_id"])
 
 @app.post('/api/login')
 def login():
@@ -284,7 +285,7 @@ def delete_product (product_id):
 
     return jsonify({"message": "Product deleted successfully"}), 200
 
-# 4 EDIT
+# 5 EDIT
 
 @app.patch('/api/products/<int:product_id>')
 def edit_product (product_id):
@@ -317,17 +318,32 @@ def edit_product (product_id):
 
 
 # ----------------------------------------------
-# GET USER PROFILE
+# GET USER PROFILE INFORMATION
 # ---------------------------------------------
 
-@app.get('/api/profiles/<user_id>')
+@app.get('/api/profiles/<int:user_id>')
 def get_profile(user_id):
-    user = profiles.get(user_id)
 
+    if "user_id" not in session:
+        return jsonify({"error": "Login required"}), 401
+
+    
+    logged_user = db.session.get(Users, session["user_id"])
+    if logged_user is None:
+        return jsonify({"error": "User not found"}), 404
+
+    if logged_user.user_id != user_id:
+        return jsonify({"error": "Access denied"}), 403
+
+    user = db.session.get(Users, user_id)
     if user is None:
         return jsonify({"error": "User not found"}), 404
-    
-    return jsonify(user)
+
+    return jsonify({
+        "id": user.user_id,
+        "name": user.user_name,
+        "email": user.user_email
+    }), 200
 
 
 # ----------------------------------------------
