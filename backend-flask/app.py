@@ -321,21 +321,13 @@ def edit_product (product_id):
 # GET USER PROFILE INFORMATION
 # ---------------------------------------------
 
-@app.get('/api/profiles/<int:user_id>')
-def get_profile(user_id):
+@app.get('/api/profiles/me')
+def get_profile():
 
     if "user_id" not in session:
         return jsonify({"error": "Login required"}), 401
 
-    
-    logged_user = db.session.get(Users, session["user_id"])
-    if logged_user is None:
-        return jsonify({"error": "User not found"}), 404
-
-    if logged_user.user_id != user_id:
-        return jsonify({"error": "Access denied"}), 403
-
-    user = db.session.get(Users, user_id)
+    user = db.session.get(Users, session["user_id"])
     if user is None:
         return jsonify({"error": "User not found"}), 404
 
