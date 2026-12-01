@@ -7,15 +7,21 @@ export default function Registration() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  // useStates for error and success messages
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
   const handleSubmit = (event) => {
     event.preventDefault();
+    setMessage("");
+    setError("");
     async function register() {
       try {
         const response = await api.register(clinicName, email, password);
 
-        console.log("Registration successful:", response);
+        setMessage(response.message);
       } catch (error) {
-        console.error("Registration failed:", error.message);
+        setError(error.message);
       }
     }
 
