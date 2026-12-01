@@ -121,7 +121,7 @@ def register():
     if not data.get("password"):
         return (jsonify({"message": "User Name is required"}), 400)
 
-    existing_user = Users.query.filter_by(user_email=data.get("userEmail")).first()
+    existing_user = Users.query.filter_by(user_email=data.get("email")).first()
     if existing_user:
         return jsonify({"message": "Email already registered"}), 409
 
