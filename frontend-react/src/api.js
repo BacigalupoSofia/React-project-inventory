@@ -52,6 +52,7 @@ export const api = {
         password,
       }),
     }),
+  getProfile: () => request("/api/profiles/me"),
 };
 
 /*
