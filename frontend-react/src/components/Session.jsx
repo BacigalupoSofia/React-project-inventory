@@ -18,7 +18,7 @@ export default function Session(onLogout) {
   const handleLogout = () => {
     api.logout();
     onLogout();
-    navigate("/login");
+    navigate("/login", { replace: true });
   };
 
   return (
