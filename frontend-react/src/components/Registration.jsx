@@ -1,6 +1,19 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 export default function Registration() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [clinicName, setClinicName] = useState("");
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+  };
+
+  const onChange = (event) => {
+    const { name, value } = event.target;
+  };
+
   return (
     <div className="register-section">
       <h2>Create an account</h2>
