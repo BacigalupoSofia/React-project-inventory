@@ -114,11 +114,11 @@ def health():
 def register():
 
     data = request.get_json()
-    if not data.get("userName"): 
+    if not data.get("clinicName"): 
         return (jsonify({"message": "User Name is required"}), 400)
-    if not data.get("userEmail"):
+    if not data.get("email"):
         return (jsonify({"message": "User email is required"}), 400)
-    if not data.get("userPassword"):
+    if not data.get("password"):
         return (jsonify({"message": "User Name is required"}), 400)
 
     existing_user = Users.query.filter_by(user_email=data.get("userEmail")).first()
@@ -126,9 +126,9 @@ def register():
         return jsonify({"message": "Email already registered"}), 409
 
     new_user = Users (
-        user_name = data.get("userName"),
-        user_email = data.get("userEmail"),
-        password_hash=generate_password_hash(data.get("userPassword"))
+        user_name = data.get("clinicName"),
+        user_email = data.get("email"),
+        password_hash=generate_password_hash(data.get("password"))
     )
 
     db.session.add(new_user)

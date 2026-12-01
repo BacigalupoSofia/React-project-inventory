@@ -1,13 +1,25 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { api } from "../api";
 
 export default function Registration() {
+  const [clinicName, setClinicName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [clinicName, setClinicName] = useState("");
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    async function register() {
+      try {
+        const response = await api.register(clinicName, email, password);
+
+        console.log("Registration successful:", response);
+      } catch (error) {
+        console.error("Registration failed:", error.message);
+      }
+    }
+
+    register();
   };
 
   const onChange = (event) => {

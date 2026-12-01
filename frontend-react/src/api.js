@@ -41,9 +41,9 @@ export const api = {
       clinicName,
       email,
       password,
-    }),
-  }
-},
+    })
+  },
+}
 
 
 /*
