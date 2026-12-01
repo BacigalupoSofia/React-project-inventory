@@ -4,6 +4,7 @@ import Home from "./components/Home.jsx";
 import Providers from "./components/Providers.jsx";
 import MyOrders from "./components/MyOrders.jsx";
 import ProductView from "./pages/ProductView.jsx";
+import AuthLayout from "./layouts/AuthLayout.jsx";
 import Session from "./components/Session.jsx";
 import NotFound from "./components/NotFound.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
@@ -85,7 +86,19 @@ function App() {
   }
 
   if (!user) {
-    return <AuthPage onLogin={setUser} />;
+    return (
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <AuthLayout>
+              <Home />{" "}
+            </AuthLayout>
+          }
+        />
+        <Route path="/*" element={<AuthPage onLogin={setUser} />} />
+      </Routes>
+    );
   }
 
   return (
