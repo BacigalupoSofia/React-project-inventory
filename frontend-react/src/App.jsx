@@ -68,7 +68,7 @@ function App() {
     return (
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/registration" element={<Register />} />
+        <Route path="/registration" element={<Registration />} />
         <Route path="*" element={<Login />} />
       </Routes>
     );
