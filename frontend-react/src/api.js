@@ -35,7 +35,16 @@ export const api = {
   getProduct: (id) => request(`/api/products/${id}`),
   listStockProducts: () => request(`/api/profiles/stock`),
   addNewBatch: (id) => request(`/api/profiles/stock/${id}/batch`),
-};
+  register: (clinicName, email, password) => request("/api/register"){ 
+    method: "POST",
+    body: JSON.stringify({
+      clinicName,
+      email,
+      password,
+    }),
+  }
+},
+
 
 /*
 // AUTHENTICATION (USER LOGIN)
