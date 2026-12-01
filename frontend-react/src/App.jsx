@@ -7,6 +7,7 @@ import ProductView from "./pages/ProductView.jsx";
 import Session from "./components/Session.jsx";
 import NotFound from "./components/NotFound.jsx";
 import Login from "./components/Login.jsx";
+import Registration from "./components/Registration.jsx";
 import { Routes, Route } from "react-router-dom";
 import SeeDetails from "./components/SeeDetails.jsx";
 import Footer from "./components/Footer.jsx";
