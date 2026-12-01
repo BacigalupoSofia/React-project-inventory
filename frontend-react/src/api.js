@@ -53,6 +53,10 @@ export const api = {
       }),
     }),
   getProfile: () => request("/api/profiles/me"),
+  logout: () =>
+    request("/api/logout", {
+      method: "POST",
+    }),
 };
 
 /*
