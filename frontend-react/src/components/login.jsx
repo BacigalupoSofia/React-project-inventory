@@ -42,6 +42,7 @@ export default function Login() {
             aria-describedby="emailHelp"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
+            required
           />
           <small id="emailHelp" className="form-text text-muted">
             We'll never share your email with anyone else.
@@ -56,8 +57,12 @@ export default function Login() {
             id="exampleInputPassword"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
+            required
           />
         </div>
+
+        {error && <div className="alert alert-danger">{error}</div>}
+        {message && <div className="alert alert-success">{message}</div>}
 
         <button type="submit" className="btn btn-primary">
           Submit
