@@ -53,6 +53,10 @@ export default function Registration() {
     <div className="register-section">
       <h2>Create an account</h2>
 
+      {message && <div className="alert alert-success">{message}</div>}
+
+      {error && <div className="alert alert-danger">{error}</div>}
+
       <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="clinicName">Clinic name</label>
