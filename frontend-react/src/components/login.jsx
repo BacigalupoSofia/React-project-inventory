@@ -44,7 +44,7 @@ export default function Login() {
         <button type="submit" className="btn btn-primary">
           Submit
         </button>
-        <Link to="/register" className="btn btn-link">
+        <Link to="/registration" className="btn btn-link">
           Register new account
         </Link>
       </form>

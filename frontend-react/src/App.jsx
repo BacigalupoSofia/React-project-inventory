@@ -64,7 +64,13 @@ function App() {
   }, []);
 
   if (!user) {
-    return <Login />;
+    return (
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/registration" element={<Register />} />
+        <Route path="*" element={<Login />} />
+      </Routes>
+    );
   }
 
   return (
