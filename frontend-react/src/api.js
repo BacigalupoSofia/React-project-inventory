@@ -44,6 +44,14 @@ export const api = {
         password,
       }),
     }),
+  login: (email, password) =>
+    request("/api/login", {
+      method: "POST",
+      body: JSON.stringify({
+        email,
+        password,
+      }),
+    }),
 };
 
 /*

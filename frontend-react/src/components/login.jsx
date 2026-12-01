@@ -1,16 +1,37 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { api } from "../api";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+
+  const navigate = useNavigate();
 
   const handleSubmit = (event) => {
     event.preventDefault();
+
+    setError("");
+    setMessage("");
+
+    async function login() {
+      try {
+        const response = await api.login(email, password);
+
+        setMessage(response.message);
+        navigate("/");
+      } catch (error) {
+        setError(error.message);
+      }
+    }
+    login();
   };
 
   return (
     <div className="login-section">
+      <h2> Login </h2>
       <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="exampleInputEmail">Email address</label>

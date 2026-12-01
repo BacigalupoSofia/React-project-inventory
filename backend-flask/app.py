@@ -150,8 +150,8 @@ def register():
 def login():
 
     data = request.get_json()
-    email = data.get("userEmail")
-    password = data.get("userPassword")
+    email = data.get("email")
+    password = data.get("password")
     if not email or not password:
         return jsonify({"message": "Email and password are required"}), 400
 
