@@ -6,12 +6,14 @@ import MyOrders from "./components/MyOrders.jsx";
 import ProductView from "./pages/ProductView.jsx";
 import Session from "./components/Session.jsx";
 import NotFound from "./components/NotFound.jsx";
+import Login from "./components/Login.jsx";
 import { Routes, Route } from "react-router-dom";
 import SeeDetails from "./components/SeeDetails.jsx";
 import Footer from "./components/Footer.jsx";
 import { api } from "./api.js";
 
 function App() {
+  const [user, setUser] = useState(null);
   const [products, setProducts] = useState([]);
   const [stockProducts, setStockProducts] = useState([]);
   const [error, setError] = useState(null);
@@ -60,6 +62,10 @@ function App() {
         setLoading(false);
       });
   }, []);
+
+  if (!user) {
+    return <Login />;
+  }
 
   return (
     <>
