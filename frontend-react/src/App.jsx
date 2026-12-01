@@ -8,6 +8,7 @@ import Session from "./components/Session.jsx";
 import NotFound from "./components/NotFound.jsx";
 import Login from "./components/Login.jsx";
 import Registration from "./components/Registration.jsx";
+import AuthPage from "./pages/AuthPage.jsx";
 import { Routes, Route } from "react-router-dom";
 import SeeDetails from "./components/SeeDetails.jsx";
 import Footer from "./components/Footer.jsx";
@@ -88,13 +89,7 @@ function App() {
   if (!user) {
     return (
       <>
-        <Header />
-        <Routes>
-          <Route path="/login" element={<Login onLogin={setUser} />} />
-          <Route path="/registration" element={<Registration />} />
-          <Route path="*" element={<Login onLogin={setUser} />} />
-        </Routes>
-        <Footer />
+        <AuthPage.jsx />
       </>
     );
   }
