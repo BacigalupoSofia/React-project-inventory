@@ -6,9 +6,8 @@ import Footer from "../components/Footer";
 export default function AuthLayout({ children }) {
   return (
     <>
-      <Header />
+      <Header page="auth" />
       <main className="auth-layout">{children}</main>
-
       <Footer />
     </>
   );
