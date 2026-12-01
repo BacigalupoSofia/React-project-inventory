@@ -15,6 +15,8 @@ import { api } from "./api.js";
 
 function App() {
   const [user, setUser] = useState(null);
+  const [checkingSession, setCheckingSession] = useState(true); //user is logged in? checking when waiting useEffect
+
   const [products, setProducts] = useState([]);
   const [stockProducts, setStockProducts] = useState([]);
   const [error, setError] = useState(null);
@@ -64,10 +66,28 @@ function App() {
       });
   }, []);
 
+  useEffect(() => {
+    api
+      .getProfile()
+      .then((data) => {
+        setUser(data);
+      })
+      .catch(() => {
+        setUser(null);
+      })
+      .finally(() => {
+        setCheckingSession(false);
+      });
+  }, []);
+
+  if (checkingSession) {
+    return <p>Checking login...</p>;
+  }
+
   if (!user) {
     return (
       <Routes>
-        <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<Login onLogin={setUser} />} />
         <Route path="/registration" element={<Registration />} />
         <Route path="*" element={<Login />} />
       </Routes>
