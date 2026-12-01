@@ -1,8 +1,10 @@
 import { api } from "../api";
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
-export default function Session(onLogout) {
+export default function Session({ onLogout }) {
   const [sessionData, setSessionData] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     api
@@ -15,11 +17,17 @@ export default function Session(onLogout) {
       });
   }, []);
 
-  const handleLogout = () => {
-    api.logout();
-    onLogout();
-    navigate("/login", { replace: true });
+  const handleLogout = async () => {
+    try {
+      await api.logout();
+      onLogout();
+      navigate("/login", { replace: true });
+    } catch (error) {
+      setError(error.message);
+    }
   };
+
+  const navigate = useNavigate();
 
   return (
     <section id="center">

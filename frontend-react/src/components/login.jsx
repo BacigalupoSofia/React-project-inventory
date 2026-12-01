@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api";
 
-export default function Login() {
+export default function Login({ onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -10,23 +10,23 @@ export default function Login() {
 
   const navigate = useNavigate();
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     setError("");
     setMessage("");
 
-    async function login() {
-      try {
-        const response = await api.login(email, password);
+    try {
+      const response = await api.login(email, password);
+      const profile = await api.getProfile(); //get id, name, email
 
-        setMessage(response.message);
-        navigate("/");
-      } catch (error) {
-        setError(error.message);
-      }
+      onLogin(profile);
+
+      setMessage(response.message);
+      navigate("/");
+    } catch (error) {
+      setError(error.message);
     }
-    login();
   };
 
   return (
