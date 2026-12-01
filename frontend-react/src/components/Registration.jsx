@@ -8,10 +8,6 @@ export default function Registration() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-
-    console.log("Clinic:", clinicName);
-    console.log("Email:", email);
-    console.log("Password:", password);
   };
 
   const onChange = (event) => {
