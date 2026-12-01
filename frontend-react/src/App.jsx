@@ -12,6 +12,7 @@ import { Routes, Route } from "react-router-dom";
 import SeeDetails from "./components/SeeDetails.jsx";
 import Footer from "./components/Footer.jsx";
 import { api } from "./api.js";
+import { Navigate } from "react-router-dom";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -103,6 +104,8 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Navigate to="/" replace />} />
+        <Route path="/registration" element={<Navigate to="/" replace />} />
 
         <Route
           path="/stock"
