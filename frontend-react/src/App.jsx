@@ -141,7 +141,10 @@ function App() {
             />
           }
         />
-        <Route path="/session" element={<Session />} />
+        <Route
+          path="/session"
+          element={<Session onLogout={() => setUser(null)} />}
+        />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

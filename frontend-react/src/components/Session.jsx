@@ -1,7 +1,7 @@
 import { api } from "../api";
 import { useState, useEffect } from "react";
 
-export default function Session() {
+export default function Session(onLogout) {
   const [sessionData, setSessionData] = useState(null);
 
   useEffect(() => {
@@ -17,7 +17,7 @@ export default function Session() {
 
   const handleLogout = () => {
     api.logout();
-    setSessionData(null);
+    onLogout();
     navigate("/login");
   };
 
@@ -25,7 +25,13 @@ export default function Session() {
     <section id="center">
       <div className="session-content p-5 m-3">
         <h2>Session</h2>
-        <p>{sessionData && Object.values(sessionData).join(", ")}</p>
+        <p>
+          {sessionData && (
+            <p>
+              {sessionData.name} - {sessionData.email}
+            </p>
+          )}
+        </p>
         <button className="btn btn-primary" onClick={handleLogout}>
           Logout
         </button>
