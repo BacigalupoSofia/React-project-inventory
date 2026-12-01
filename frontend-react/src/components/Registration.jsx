@@ -36,7 +36,7 @@ export default function Registration() {
     <div className="register-section">
       <h2>Create an account</h2>
 
-      <form>
+      <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="clinicName">Clinic name</label>
           <input
@@ -44,6 +44,8 @@ export default function Registration() {
             className="form-control"
             id="clinicName"
             placeholder="Enter clinic name"
+            value={clinicName}
+            onChange={onChange}
           />
         </div>
 
@@ -54,6 +56,8 @@ export default function Registration() {
             className="form-control"
             id="registerEmail"
             placeholder="Enter email"
+            value={email}
+            onChange={onChange}
           />
         </div>
 
@@ -64,6 +68,8 @@ export default function Registration() {
             className="form-control"
             id="registerPassword"
             placeholder="Create a password"
+            value={password}
+            onChange={onChange}
           />
         </div>
 
