@@ -12,17 +12,31 @@ export default function Header({ page = "dashboard" }) {
       </div>
 
       {page === "auth" ? (
-        <nav>
-          <Link to="/">Home</Link>
-          <Link to="/login">Login</Link>
+        <nav className="header-buttons d-flex flex-row position-absolute top-100 end-0 translate-middle-y gap-2 me-5">
+          <Link to="/" className="btn-header">
+            Home
+          </Link>
+          <Link to="/login" className="btn-header">
+            Login
+          </Link>
         </nav>
       ) : (
-        <nav>
-          <Link to="/">Home</Link>
-          <Link to="/stock">Stock</Link>
-          <Link to="/providers">Providers</Link>
-          <Link to="/orders">Orders</Link>
-          <Link to="/session">Session</Link>
+        <nav className="header-buttons d-flex flex-row position-absolute top-100 end-0 translate-middle-y gap-2 me-5">
+          <Link to="/" className="btn-header">
+            Home
+          </Link>
+          <Link to="/stock" className="btn-header">
+            Stock
+          </Link>
+          <Link to="/providers" className="btn-header">
+            Providers
+          </Link>
+          <Link to="/orders" className="btn-header">
+            Orders
+          </Link>
+          <Link to="/session" className="btn-header">
+            Session
+          </Link>
         </nav>
       )}
     </header>
