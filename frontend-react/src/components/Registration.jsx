@@ -8,28 +8,31 @@ export default function Registration() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+
+    console.log("Clinic:", clinicName);
+    console.log("Email:", email);
+    console.log("Password:", password);
   };
 
   const onChange = (event) => {
     const { name, value } = event.target;
 
     switch (name) {
-    case "clinicName":
-      setClinicName(value);
-      break;
+      case "clinicName":
+        setClinicName(value);
+        break;
 
-    case "email":
-      setEmail(value);
-      break;
+      case "email":
+        setEmail(value);
+        break;
 
-    case "password":
-      setPassword(value);
-      break;
+      case "password":
+        setPassword(value);
+        break;
 
-    default:
-      break;
-  }
-};
+      default:
+        break;
+    }
   };
 
   return (
@@ -45,6 +48,7 @@ export default function Registration() {
             id="clinicName"
             placeholder="Enter clinic name"
             value={clinicName}
+            name="clinicName"
             onChange={onChange}
           />
         </div>
@@ -57,6 +61,7 @@ export default function Registration() {
             id="registerEmail"
             placeholder="Enter email"
             value={email}
+            name="email"
             onChange={onChange}
           />
         </div>
@@ -69,6 +74,7 @@ export default function Registration() {
             id="registerPassword"
             placeholder="Create a password"
             value={password}
+            name="password"
             onChange={onChange}
           />
         </div>
