@@ -12,6 +12,24 @@ export default function Registration() {
 
   const onChange = (event) => {
     const { name, value } = event.target;
+
+    switch (name) {
+    case "clinicName":
+      setClinicName(value);
+      break;
+
+    case "email":
+      setEmail(value);
+      break;
+
+    case "password":
+      setPassword(value);
+      break;
+
+    default:
+      break;
+  }
+};
   };
 
   return (
