@@ -85,11 +85,7 @@ function App() {
   }
 
   if (!user) {
-    return (
-      <>
-        <AuthPage.jsx onLogin={setUser} />
-      </>
-    );
+    return <AuthPage onLogin={setUser} />;
   }
 
   return (

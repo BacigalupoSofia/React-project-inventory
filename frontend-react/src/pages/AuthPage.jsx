@@ -1,10 +1,11 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "../components/Login";
 import Registration from "../components/Registration";
+import AuthLayout from "../layouts/AuthLayout";
 
 export default function AuthPage({ onLogin }) {
   return (
-    <div className="auth-layout">
+    <AuthLayout>
       <div className="auth-container">
         <Routes>
           <Route path="/login" element={<Login onLogin={onLogin} />} />
@@ -14,6 +15,6 @@ export default function AuthPage({ onLogin }) {
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </div>
-    </div>
+    </AuthLayout>
   );
 }
