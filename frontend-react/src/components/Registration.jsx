@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { api } from "../api";
 
@@ -20,6 +20,9 @@ export default function Registration() {
         const response = await api.register(clinicName, email, password);
 
         setMessage(response.message);
+        setTimeout(() => {
+          navigate("/login");
+        }, 2000);
       } catch (error) {
         setError(error.message);
       }
@@ -48,6 +51,8 @@ export default function Registration() {
         break;
     }
   };
+
+  const navigate = useNavigate();
 
   return (
     <div className="register-section">
