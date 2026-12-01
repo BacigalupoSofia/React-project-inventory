@@ -6,8 +6,6 @@ import MyOrders from "./components/MyOrders.jsx";
 import ProductView from "./pages/ProductView.jsx";
 import Session from "./components/Session.jsx";
 import NotFound from "./components/NotFound.jsx";
-import Login from "./components/Login.jsx";
-import Registration from "./components/Registration.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
 import { Routes, Route } from "react-router-dom";
 import SeeDetails from "./components/SeeDetails.jsx";
@@ -89,7 +87,7 @@ function App() {
   if (!user) {
     return (
       <>
-        <AuthPage.jsx />
+        <AuthPage.jsx onLogin={setUser} />
       </>
     );
   }
