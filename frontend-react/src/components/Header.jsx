@@ -25,7 +25,7 @@ export default function Header() {
           My Orders
         </Link>
         <Link to="/session" className=" btn-header">
-          Login
+          Profile
         </Link>
       </nav>
     </header>

@@ -86,11 +86,15 @@ function App() {
 
   if (!user) {
     return (
-      <Routes>
-        <Route path="/login" element={<Login onLogin={setUser} />} />
-        <Route path="/registration" element={<Registration />} />
-        <Route path="*" element={<Login />} />
-      </Routes>
+      <>
+        <Header />
+        <Routes>
+          <Route path="/login" element={<Login onLogin={setUser} />} />
+          <Route path="/registration" element={<Registration />} />
+          <Route path="*" element={<Login onLogin={setUser} />} />
+        </Routes>
+        <Footer />
+      </>
     );
   }
 
