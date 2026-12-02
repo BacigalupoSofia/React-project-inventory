@@ -282,3 +282,36 @@ Link {
   margin: 0 auto;
   align-items: center;
 }
+
+/* Home page carousel styling */
+
+#homeCarousel {
+  width: 80%;
+  height: 70vh;
+  margin: 20px auto;
+  overflow: hidden;
+  background-color: white;
+}
+
+#homeCarousel .carousel-inner,
+#homeCarousel .carousel-item {
+  height: 100%;
+  background-color: white;
+}
+
+#homeCarousel img {
+  width: 70%;
+  height: 85%;
+  object-fit: contain;
+}
+
+#homeCarousel .carousel-caption {
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(35%) sepia(90%) saturate(2000%) hue-rotate(190deg);
+}
