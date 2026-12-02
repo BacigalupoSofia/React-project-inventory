@@ -102,13 +102,15 @@ export default function Registration() {
           />
         </div>
 
-        <button type="submit" className="btn btn-primary">
+        <button type="submit" className="btn btn-submit">
           Register
         </button>
       </form>
 
       <p className="mt-3">
-        <Link to="/login">Already have an account?</Link>
+        <Link to="/login" className="btn-link">
+          Already have an account?
+        </Link>
       </p>
     </div>
   );

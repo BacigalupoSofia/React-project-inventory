@@ -157,7 +157,8 @@ Link {
   font-size: 1.5rem;
 }
 
-.btn-header {
+.btn-header,
+.btn-submit {
   background-color: rgb(193, 164, 154);
   color: #202123;
   border: none;
@@ -168,7 +169,8 @@ Link {
   text-decoration: none;
 }
 
-.btn-header:hover {
+.btn-header:hover,
+.btn-submit:hover {
   background-color: #304774;
   color: rgb(193, 164, 154);
 }
@@ -235,4 +237,48 @@ Link {
 .btn-web {
   width: 40%;
   padding: 1rem;
+}
+
+/* LOGIN AND REGISTER PAGE */
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  justify-items: center;
+  min-height: 100vh;
+}
+
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 5rem;
+  background-color: #495cb4;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  min-width: 40vw;
+}
+
+.login-section h2,
+.register-section h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.btn-link {
+  color: rgb(193, 164, 154);
+  font-size: 1.25rem;
+}
+
+.btn-submit {
+  margin: 0 auto;
+  align-items: center;
 }

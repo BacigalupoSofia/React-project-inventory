@@ -64,7 +64,7 @@ export default function Login({ onLogin }) {
         {error && <div className="alert alert-danger">{error}</div>}
         {message && <div className="alert alert-success">{message}</div>}
 
-        <button type="submit" className="btn btn-primary">
+        <button type="submit" className="btn btn-submit">
           Submit
         </button>
         <Link to="/registration" className="btn btn-link">
