@@ -31,10 +31,8 @@ async function request(url, options = {}) {
 
 export const api = {
   checkHealth: () => request("/api/health"),
-  listProducts: () => request("/api/products"),
-  getProduct: (id) => request(`/api/products/${id}`),
-  listStockProducts: () => request(`/api/profiles/stock`),
-  addNewBatch: (id) => request(`/api/profiles/stock/${id}/batch`),
+
+  /* Auth routes */
   register: (clinicName, email, password) =>
     request("/api/register", {
       method: "POST",
@@ -57,42 +55,12 @@ export const api = {
     request("/api/logout", {
       method: "POST",
     }),
+
+  /* Product Routes, only admin has access to add, delete and edit */
+  listProducts: () => request("/api/products"),
+  getProduct: (id) => request(`/api/products/${id}`),
+
+  /* Stock managment Routes, for each clinic*/
+  listStockProducts: () => request(`/api/profiles/stock`),
+  addNewBatch: (id) => request(`/api/profiles/stock/${id}/batch`),
 };
-
-/*
-// AUTHENTICATION (USER LOGIN)
-
-//POST REQUEST TO MY API LOGIN ROUTE
-export async function login(email, password) {
-
-    const response = await fetch(`${API_URL}/api/login`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            userEmail: email,
-            userPassword: password
-        })
-    });
-
-    const data = await response.json();
-    return data;
-}
-
-export function findUserByEmail(email) {}
-
-export function createUser({})
-
-export function verifyPassword (email, password) {}
-
-export function getPublicUser (id) {}
-
-export function deleteSession (sid) {
-
-}
-
-export function deleteExpiredSessions () {}
-
-*/
