@@ -77,7 +77,7 @@ export default function ProductGrid({
 
           const totalQuantity =
             productStock?.batches?.reduce(
-              (total, batch) => total + batch.quantity_remaining,
+              (total, batch) => total + batch.quantity,
               0,
             ) ?? 0;
 

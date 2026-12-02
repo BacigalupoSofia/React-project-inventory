@@ -216,6 +216,8 @@ def list_all():
             "productName": product.product_name,
             "description": product.description,
             "image": product.image
+            "category": product.category.category_name if product.category else None,
+            "manufacturer": product.manufacturer.manufacturer_name if product.manufacturer else None
         })
 
     return jsonify(products_list)
