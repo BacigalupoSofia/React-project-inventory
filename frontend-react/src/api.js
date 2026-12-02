@@ -62,5 +62,21 @@ export const api = {
 
   /* Stock managment Routes, for each clinic*/
   listStockProducts: () => request(`/api/profiles/stock`),
-  addNewBatch: (id) => request(`/api/profiles/stock/${id}/batch`),
+  addStockProduct: (productId, minimumQuantity) =>
+    request("/api/profiles/stock", {
+      method: "POST",
+      body: JSON.stringify({
+        productId,
+        minimumQuantity,
+      }),
+    }),
+  addNewBatch: (id, { batchNumber, expirationDate, quantity }) =>
+    request(`/api/profiles/stock/${id}/batch`, {
+      method: "POST",
+      body: JSON.stringify({
+        batchNumber,
+        expirationDate,
+        quantity,
+      }),
+    }),
 };
